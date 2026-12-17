@@ -114,10 +114,7 @@ export default function EnrollModal({ isOpen, onClose, selectedCourse, onSuccess
             <X className="w-5 h-5" />
           </button>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/20 text-white mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#00A8F0]" />
-            <span>Fast-Track Admission</span>
-          </div>
+
           <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-2xl sm:text-3xl">
             Reserve Your Cohort Seat
           </h3>
@@ -294,11 +291,10 @@ export default function EnrollModal({ isOpen, onClose, selectedCourse, onSuccess
                         key={batch.id}
                         type="button"
                         onClick={() => setSelectedBatchId(batch.id)}
-                        className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
-                          isSelected
-                            ? 'border-[#1565C0] bg-[#EAF5FF] text-[#0B3A8C] font-bold shadow-xs ring-1 ring-[#1565C0]'
-                            : 'border-[#D8E8F8] bg-white text-[#5B6B82] hover:bg-slate-50'
-                        }`}
+                        className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition-all cursor-pointer ${isSelected
+                          ? 'border-[#1565C0] bg-[#EAF5FF] text-[#0B3A8C] font-bold shadow-xs ring-1 ring-[#1565C0]'
+                          : 'border-[#D8E8F8] bg-white text-[#5B6B82] hover:bg-slate-50'
+                          }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="text-[11px] font-bold uppercase tracking-wider">

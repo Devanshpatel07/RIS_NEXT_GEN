@@ -363,7 +363,6 @@ export default function Careers() {
       <section id="application-form-section" ref={formRef} className="py-20 md:py-28 bg-white relative">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            badge="OFFICIAL APPLICATION"
             title="Submit Your"
             gradientWord="Candidate Profile"
             subtitle="Complete your application below. Applications are reviewed by our Academic Leadership within 48 hours."

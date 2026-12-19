@@ -19,6 +19,7 @@ import CTAButton from '../components/CTAButton';
 import StatsCounter from '../components/StatsCounter';
 import HiringPartnersSection from '../components/HiringPartnersSection';
 import FaqAccordion from '../components/FaqAccordion';
+import { buildOrganizationJsonLd } from '../utils/seo';
 
 export default function Home({ onOpenEnroll, onOpenCounselor }) {
   const featuredCourses = courses.filter((c) => c.isFeatured).slice(0, 6);
@@ -52,7 +53,7 @@ export default function Home({ onOpenEnroll, onOpenCounselor }) {
 
   return (
     <div className="overflow-hidden">
-      <SeoHead path="/" />
+      <SeoHead path="/" jsonLd={buildOrganizationJsonLd()} />
 
       {/* 1. HERO SECTION */}
       <section className="relative pt-10 pb-20 md:pt-16 md:pb-32 bg-gradient-to-b from-[#EAF5FF]/80 via-white to-white">

@@ -28,7 +28,7 @@ const statsData = [
     prefix: '',
     suffix: '+',
     label: 'Hiring Partners',
-    subtext: 'Eidiko, Technowise, Right IT, Oracle & more',
+    subtext: 'Eidiko, Technowise, Right IT Systems & more',
     icon: Building2,
     color: '#1565C0',
   },

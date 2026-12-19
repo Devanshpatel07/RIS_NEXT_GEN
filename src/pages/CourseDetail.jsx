@@ -20,6 +20,13 @@ import SeoHead from '../components/SeoHead';
 import FreeDemoSection from '../components/FreeDemoSection';
 import CTAButton from '../components/CTAButton';
 import NotFound from './NotFound';
+import fallbackCourseImg from '../assets/risnextgen-masterclass.jpg';
+import {
+  buildCanonicalUrl,
+  buildCourseJsonLd,
+  buildCourseKeywords,
+  buildCourseMetaDescription,
+} from '../utils/seo';
 
 export default function CourseDetail({ onOpenEnroll }) {
   const { slug } = useParams();
@@ -36,12 +43,19 @@ export default function CourseDetail({ onOpenEnroll }) {
   const savings = getDiscountAmount(originalPrice);
   const tools = course.toolsCovered || course.skills || [];
 
+  const courseCanonical = buildCanonicalUrl(`/courses/${course.slug}`);
+  const courseKeywords = buildCourseKeywords(course);
+  const courseMetaDesc = buildCourseMetaDescription(course);
+  const courseJsonLd = buildCourseJsonLd(course, courseCanonical);
+
   return (
     <div className="bg-white">
       <SeoHead
         title={course.title}
-        description={`${course.description} Live online classes, hands-on labs, and dedicated placement support.`}
+        description={courseMetaDesc}
+        keywords={courseKeywords}
         path={`/courses/${course.slug}`}
+        jsonLd={courseJsonLd}
       />
 
       {/* 1. Hero Section */}
@@ -79,6 +93,11 @@ export default function CourseDetail({ onOpenEnroll }) {
 
               <p className="text-base sm:text-lg text-[#5B6B82] leading-relaxed">
                 {course.description}
+              </p>
+
+              <p className="text-sm text-[#475569] leading-relaxed bg-white/80 border border-[#D8E8F8] rounded-2xl p-4">
+                <strong className="text-[#0B3A8C]">Course Focus &amp; Key Skills:</strong>{' '}
+                Master {tools.join(', ')} with 100% live mentor-led {course.category.toLowerCase()} training, Core → Advanced hands-on lab projects, verifiable certification, and dedicated placement support.
               </p>
 
               {/* Metadata Pills */}
@@ -132,8 +151,13 @@ export default function CourseDetail({ onOpenEnroll }) {
             <div className="lg:col-span-5">
               <div className="bg-white rounded-3xl border border-[#D8E8F8] shadow-xl overflow-hidden">
                 <img
-                  src={course.image}
+                  src={course.image || fallbackCourseImg}
                   alt={course.title}
+                  decoding="async"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = fallbackCourseImg;
+                  }}
                   className="w-full h-52 object-cover"
                 />
                 <div className="p-6 sm:p-7 space-y-5">

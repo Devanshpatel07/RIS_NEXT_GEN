@@ -4,6 +4,7 @@ import { X, CheckCircle2, Clock, Video, ArrowRight, ShieldCheck, ShoppingCart } 
 import { DISCOUNT_PERCENT, formatINR, getDiscountedPrice } from '../data/pricingConfig';
 import { useCart } from '../context/useCart';
 import CTAButton from './CTAButton';
+import fallbackCourseImg from '../assets/risnextgen-masterclass.jpg';
 
 export default function CourseDetailModal({ isOpen, onClose, course, onEnroll }) {
   const { addToCart, isInCart } = useCart();
@@ -77,7 +78,16 @@ export default function CourseDetailModal({ isOpen, onClose, course, onEnroll })
       >
         {/* Modal Header */}
         <div className="relative h-48 sm:h-56 w-full overflow-hidden shrink-0">
-          <img src={image} alt={title} className="w-full h-full object-cover" />
+          <img
+            src={image || fallbackCourseImg}
+            alt={title}
+            decoding="async"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = fallbackCourseImg;
+            }}
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1A33] via-[#0A1A33]/70 to-transparent" />
 
           <button

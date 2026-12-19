@@ -16,11 +16,11 @@ import { courses, COURSE_CATEGORIES } from '../data/courses';
 import { DISCOUNT_PERCENT } from '../data/pricingConfig';
 import SeoHead from '../components/SeoHead';
 import CourseCard from '../components/CourseCard';
-import FreeDemoSection from '../components/FreeDemoSection';
 import SectionHeading from '../components/SectionHeading';
 import CTAButton from '../components/CTAButton';
 import FaqAccordion from '../components/FaqAccordion';
 import LeadForm from '../components/LeadForm';
+import { buildCoursesCatalogJsonLd } from '../utils/seo';
 
 export default function Courses({ onOpenEnroll, onOpenCounselor }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -80,9 +80,11 @@ export default function Courses({ onOpenEnroll, onOpenCounselor }) {
   return (
     <div className="min-h-screen bg-slate-50/50">
       <SeoHead
-        title="Explore Courses"
-        description="Browse industry-ready IT courses in Windows, Linux, Java, C++, MySQL, PowerShell, Cybersecurity & AI/ML with flat 33% discount, free demo, and dedicated placement support."
+        title="Explore IT Courses (33% OFF)"
+        description="Browse live online courses in Windows, Linux, Java, C++, MySQL, PowerShell, Cybersecurity & AI/ML with 33% OFF, free demo & placement support."
+        keywords="IT courses online, Windows administration, Linux administration, Java Core to Advanced, C++, MySQL, PowerShell, Cybersecurity, AI/ML, RIS NextGen"
         path="/courses"
+        jsonLd={buildCoursesCatalogJsonLd(courses)}
       />
 
       {/* 1. PAGE HEADER & BREADCRUMB */}
@@ -230,15 +232,8 @@ export default function Courses({ onOpenEnroll, onOpenCounselor }) {
         </div>
       </section>
 
-      {/* 4. FREE DEMO SECTION (Task 2) */}
-      <FreeDemoSection
-        sectionId="free-demo"
-        headingBadge="FREE DEMO LESSON & SYLLABUS PREVIEW"
-        headingTitle="Try a Free Demo Before You Enroll"
-      />
-
-      {/* 5. COUNSELLOR CALLBACK SECTION */}
-      <section className="py-16 md:py-24 bg-[#EAF5FF]/60 border-b border-[#D8E8F8]">
+      {/* 4. COUNSELLOR CALLBACK & DEMO REQUEST SECTION */}
+      <section id="free-demo" className="py-16 md:py-24 bg-[#EAF5FF]/60 border-b border-[#D8E8F8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#D8E8F8] shadow-xl shadow-[#0B3A8C]/5 overflow-hidden relative">
             <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#00A8F0]/10 to-transparent pointer-events-none rounded-bl-full" />

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Clock, ArrowUpRight, CheckCircle2, ShoppingCart, Check } from 'lucide-react';
 import { DISCOUNT_PERCENT, formatINR, getDiscountedPrice } from '../data/pricingConfig';
 import { useCart } from '../context/useCart';
+import fallbackCourseImg from '../assets/risnextgen-masterclass.jpg';
 
 export default function CourseCard({ course, onEnroll, showPrice = true }) {
   const {
@@ -40,9 +41,14 @@ export default function CourseCard({ course, onEnroll, showPrice = true }) {
       {/* Thumbnail Container */}
       <Link to={coursePath} className="relative aspect-video w-full overflow-hidden bg-slate-100 block">
         <img
-          src={image}
+          src={image || fallbackCourseImg}
           alt={title}
           loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = fallbackCourseImg;
+          }}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A1A33]/80 via-transparent to-black/25" />

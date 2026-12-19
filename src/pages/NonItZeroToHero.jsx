@@ -181,8 +181,9 @@ export default function NonItZeroToHero() {
   return (
     <div className="bg-white overflow-hidden">
       <SeoHead
-        title="Non-IT Course"
-        description="From zero tech background to job-ready IT professional. Step-by-step Non-IT Course roadmap in Basics, Windows, Linux, MySQL, Java/C++, PowerShell, projects, and dedicated placement support."
+        title="Non-IT Course — Zero to Hero IT Pathway"
+        description="Zero tech background to job-ready IT professional: Windows, Linux, MySQL, Java/C++, PowerShell, live projects & dedicated placement support."
+        keywords="Non-IT course, zero coding IT course, career switcher IT training, Windows Linux MySQL Java course, homemakers IT career return, RIS NextGen"
         path="/non-it-zero-to-hero"
       />
 

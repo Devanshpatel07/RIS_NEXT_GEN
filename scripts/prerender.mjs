@@ -3,7 +3,17 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { pathToFileURL } from 'url';
 import { courses } from '../src/data/courses.js';
-import { DEFAULT_META_DESCRIPTION, formatPageTitle } from '../src/utils/seo.js';
+import {
+  buildCourseJsonLd,
+  buildCourseKeywords,
+  buildCourseMetaDescription,
+  buildCoursesCatalogJsonLd,
+  buildOrganizationJsonLd,
+  DEFAULT_META_DESCRIPTION,
+  DEFAULT_META_KEYWORDS,
+  formatMetaDescription,
+  formatPageTitle,
+} from '../src/utils/seo.js';
 
 dotenv.config();
 
@@ -17,22 +27,29 @@ const staticRoutes = [
     path: '/',
     title: '',
     description: DEFAULT_META_DESCRIPTION,
+    keywords: DEFAULT_META_KEYWORDS,
+    jsonLd: buildOrganizationJsonLd(),
     priority: '1.0',
     changefreq: 'weekly',
   },
   {
     path: '/courses',
-    title: 'Explore Courses',
+    title: 'Explore IT Courses (33% OFF)',
     description:
-      'Browse industry-ready IT courses in Windows, Linux, Java, C++, MySQL, PowerShell, Cybersecurity & AI/ML with flat 33% discount, free demo, and dedicated placement support.',
+      'Browse live online courses in Windows, Linux, Java, C++, MySQL, PowerShell, Cybersecurity & AI/ML with 33% OFF, free demo & placement support.',
+    keywords:
+      'IT courses online, Windows administration, Linux administration, Java Core to Advanced, C++, MySQL, PowerShell, Cybersecurity, AI/ML, RIS NextGen',
+    jsonLd: buildCoursesCatalogJsonLd(courses, `${siteUrl}/courses`),
     priority: '0.9',
     changefreq: 'weekly',
   },
   {
     path: '/non-it-zero-to-hero',
-    title: 'Non-IT Course',
+    title: 'Non-IT Course — Zero to Hero IT Pathway',
     description:
-      'From zero tech background to job-ready IT professional. Step-by-step Non-IT Course roadmap in Basics, Windows, Linux, MySQL, Java/C++, PowerShell, projects, and dedicated placement support.',
+      'Zero tech background to job-ready IT professional: Windows, Linux, MySQL, Java/C++, PowerShell, live projects & dedicated placement support.',
+    keywords:
+      'Non-IT course, zero coding IT course, career switcher IT training, Windows Linux MySQL Java course, homemakers IT career return, RIS NextGen',
     priority: '0.9',
     changefreq: 'weekly',
   },
@@ -85,13 +102,18 @@ const staticRoutes = [
   },
 ];
 
-const courseRoutes = courses.map((course) => ({
-  path: `/courses/${course.slug}`,
-  title: course.title,
-  description: `${course.description} Live online classes, hands-on labs, and dedicated placement support.`,
-  priority: '0.8',
-  changefreq: 'weekly',
-}));
+const courseRoutes = courses.map((course) => {
+  const canonical = `${siteUrl}/courses/${course.slug}`;
+  return {
+    path: `/courses/${course.slug}`,
+    title: course.title,
+    description: buildCourseMetaDescription(course),
+    keywords: buildCourseKeywords(course),
+    jsonLd: buildCourseJsonLd(course, canonical),
+    priority: '0.8',
+    changefreq: 'weekly',
+  };
+});
 
 const allPublicRoutes = [...staticRoutes, ...courseRoutes];
 
@@ -105,14 +127,19 @@ function escapeHtmlAttr(value) {
 
 function injectHeadMetadata(templateHtml, route) {
   const fullTitle = escapeHtmlAttr(formatPageTitle(route.title));
-  const desc = escapeHtmlAttr(route.description);
+  const desc = escapeHtmlAttr(formatMetaDescription(route.description));
+  const keywords = escapeHtmlAttr(route.keywords || DEFAULT_META_KEYWORDS);
   const canonical = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
   const ogImage = `${siteUrl}/og-banner.png`;
+  const jsonLdScript = route.jsonLd
+    ? `\n  <script type="application/ld+json" data-seo-jsonld="true">${JSON.stringify(route.jsonLd)}</script>`
+    : '';
 
   return templateHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${fullTitle}</title>`)
     .replace(/<meta name="title" content="[^"]*"\s*\/?>/, `<meta name="title" content="${fullTitle}" />`)
     .replace(/<meta name="description"[\s\S]*?content="[^"]*"\s*\/?>/, `<meta name="description" content="${desc}" />`)
+    .replace(/<meta name="keywords"[\s\S]*?content="[^"]*"\s*\/?>/, `<meta name="keywords" content="${keywords}" />`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}" />`)
     .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${canonical}" />`)
     .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${fullTitle}" />`)
@@ -121,7 +148,8 @@ function injectHeadMetadata(templateHtml, route) {
     .replace(/<meta property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${canonical}" />`)
     .replace(/<meta property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle}" />`)
     .replace(/<meta property="twitter:description"[\s\S]*?content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${desc}" />`)
-    .replace(/<meta property="twitter:image" content="[^"]*"\s*\/?>/, `<meta property="twitter:image" content="${ogImage}" />`);
+    .replace(/<meta property="twitter:image" content="[^"]*"\s*\/?>/, `<meta property="twitter:image" content="${ogImage}" />`)
+    .replace('</head>', `${jsonLdScript}\n</head>`);
 }
 
 function generateSitemapXml() {
